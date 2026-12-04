@@ -133,5 +133,16 @@ footer{text-align:center;padding:25px;color:#6d7c72;font-size:13px}
 <p>Built for a safer future.</p>
 </footer>
 
-</body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://bouhejszfojuchlnodxr.supabase.co";
+const SUPABASE_KEY = "sb_publishable_QzglXSb_ZTJaDfbPdndtUw_w3qx5SoN";
+
+const supabaseClient = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+</script></body>
 </html>
