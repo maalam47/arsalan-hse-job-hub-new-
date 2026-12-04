@@ -144,5 +144,40 @@ const supabaseClient = supabase.createClient(
   SUPABASE_KEY
 );
 
+</script><div id="supabase-jobs">
+  <p>Loading jobs...</p>
+</div>
+
+<script>
+async function loadJobs() {
+  const container = document.getElementById("supabase-jobs");
+
+  const { data, error } = await supabaseClient
+    .from("jobs")
+    .select("*");
+
+  if (error) {
+    container.innerHTML = "<p>Jobs load nahi ho sakin.</p>";
+    console.error(error);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    container.innerHTML = "<p>Abhi koi job available nahi hai.</p>";
+    return;
+  }
+
+  container.innerHTML = data.map(job => `
+    <div class="job">
+      <h3>${job.title || "HSE Job"}</h3>
+      <p>${job.company || ""}</p>
+      <p>${job.location || ""}</p>
+      <p>${job.description || ""}</p>
+      ${job.apply_url ? `<a class="btn" href="${job.apply_url}" target="_blank">Apply Now</a>` : ""}
+    </div>
+  `).join("");
+}
+
+loadJobs();
 </script></body>
 </html>
